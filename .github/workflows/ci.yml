@@ -47,8 +47,39 @@ jobs:
             tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend-master:latest
     
     backend:
+      runs-on: ubuntu-latest 
       steps:
-        - Lint
-        - Build
-        - Test
-        - Push
+        - name: Code Checkout
+          uses: actions/checkout@v7
+
+        - name: Setup go for linter
+          uses: actions/setup-go@v6
+          with:
+            go-version: '1.23'
+            go-version-file: 'go.mod'
+            cache-dependency-path: go.sum
+        
+        - name: Run Go Formatter
+          run: go fmt
+          working-directory: backend
+
+        - name: Run Go Vet
+          run: go vet
+          working-directory: backend
+
+        - name: Go Tests
+          run: go test
+          working-directory: backend
+
+        - name: Docker Setup [Login]
+          uses: docker/login-action@v4
+          with:
+            username: ${{ vars.DOCKERHUB_USERNAME }}
+            password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+        - name: Docker Build and Push
+          uses: docker/build-push-action@v7
+          with:
+            context: ./backend/Dockerfile
+            push: true
+            tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend-master:latest

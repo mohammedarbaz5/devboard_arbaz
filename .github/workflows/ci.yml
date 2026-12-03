@@ -18,14 +18,21 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install Dependencies
+        run: npm install
+        working-directory: ./frontend
 
       - name: Run ESLint and Prettier
         uses: wearerequired/lint-action@v3
         with:
           eslint: true
+          eslint_dir: frontend
+          eslint_extensions: js,jsx,ts,tsx
+
           prettier: true
+          prettier_dir: frontend
+          prettier_extensions: js,jsx,ts,tsx,json,css,html
+
           auto_fix: false
           
   build-and-push:

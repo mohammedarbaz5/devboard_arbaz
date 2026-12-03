@@ -1,6 +1,6 @@
 #Goal : Build the image for DevBoard Frontend and Push to Docker Hub after linting the code 
 
-name: CI
+name: cis
 
 # on:
 #   push:
